@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Valentine</title>
+
+<style>
+body {
+  background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+  font-family: Arial;
+  padding: 20px;
+}
+
+.box {
+  max-width: 500px;
+  margin: auto;
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+input, textarea, select {
+  width: 100%;
+  margin: 10px 0;
+  padding: 10px;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  background: #ff4d6d;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+/* Result section */
+#resultBox {
+  margin-top: 20px;
+  padding: 10px;
+  background: #fff0f3;
+  border-radius: 8px;
+}
+
+#finalLink {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+  <h2>Create Your Valentine Website 💖</h2>
+
+  <input id="herName" placeholder="Her Name">
+  <input id="yourName" placeholder="Your Name">
+
+  <textarea id="message" placeholder="Your message"></textarea>
+
+  <label>How many photos?</label>
+  <select id="count" onchange="createInputs()">
+    <option value="1">1 Photo</option>
+    <option value="3" selected>3 Photos</option>
+    <option value="5">5 Photos</option>
+  </select>
+
+  <div id="photoInputs"></div>
+
+  
+
+  <button onclick="generate()">Generate My Site</button>
+
+  <!-- 👉 THIS IS IMPORTANT: LINK WILL SHOW HERE -->
+  <div id="resultBox"></div>
+
+</div>
+
+<!-- CONNECT BUILDER -->
+<script type="module" src="builder.js"></script>
+
+<!-- EXPOSE FUNCTIONS -->
+<script type="module">
+import { createInputs, generate, copyLink } from "./builder.js";
+
+window.createInputs = createInputs;
+window.generate = generate;
+window.copyLink = copyLink;
+
+// Load default photo inputs
+createInputs();
+</script>
+
+</body>
+</html>

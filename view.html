@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Your Valentine 💖</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<h1 id="title">Will you be my Valentine</h1>
+
+<div class="timer">
+  Time: <span id="time">0</span>s
+</div>
+
+<button id="yes">YES 💖</button>
+<button id="no">NO 💔</button>
+
+<p id="result"></p>
+
+<audio id="musicPlayer" hidden></audio>
+
+<!-- 1. GAME + UI LOGIC -->
+<script src="script.js"></script>
+
+<!-- 2. FIREBASE DATA -->
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import {
+  getFirestore,
+  doc,
+  getDoc
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDuo...",
+  authDomain: "prod1-c71b9.firebaseapp.com",
+  projectId: "prod1-c71b9"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const id =
+  new URLSearchParams(location.search).get("id");
+
+const load = async () => {
+
+  const snap =
+    await getDoc(doc(db, "valentine", id));
+
+  const d = snap.data();
+
+  window.setSiteData({
+    herName: d.herName,
+    yourName: d.yourName,
+    message: d.message,
+    photos: d.images
+    
+  });
+
+  // 👉 FORCE TITLE UPDATE
+  setTimeout(() => {
+    document.getElementById("title").innerText =
+      `Will you be my Valentine ${d.herName}? `;
+  }, 200);
+
+};
+
+load();
+
+</script>
+
+</body>
+</html>
